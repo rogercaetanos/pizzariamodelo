@@ -1,0 +1,19 @@
+package com.itb.tcc.mif3an.pizzariamodelo.model.entity;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
+import lombok.*;
+
+@EqualsAndHashCode(callSuper = true)
+@Entity
+@DiscriminatorValue("FUNCIONARIO")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+public class Funcionario extends Usuario {
+
+    @Column(nullable = true, length = 20)
+    private String cnh;
+}
