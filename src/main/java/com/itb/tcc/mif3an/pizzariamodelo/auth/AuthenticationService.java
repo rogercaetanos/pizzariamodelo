@@ -55,8 +55,8 @@ public class AuthenticationService {
 				throw new BadRequest("Já existe este email cadastrado em nossa base de dados");
 			}
 
-			Class<?> aClass = Class.forName("com.itb.tcc.mif3an.pizzariamodelo.model.entity." + nomeClasse); // Obtém a classe
-			Usuario usuario = (Usuario) aClass.newInstance(); // Instancia o objeto
+			Class<?> myClass = Class.forName("com.itb.tcc.mif3an.pizzariamodelo.model.entity." + nomeClasse); // Obtém a classe
+			Usuario usuario = (Usuario) myClass.getDeclaredConstructor().newInstance();
 
 			usuario.setCodStatus(true);
 			usuario.setNome(request.getNome());
@@ -70,9 +70,13 @@ public class AuthenticationService {
 			saveUserToken(savedUser, jwtToken);
 			return new AuthenticationResponse(jwtToken, refreshToken);
 
-		} catch (ClassNotFoundException | InstantiationException | IllegalAccessException e) {
-			e.printStackTrace();
-			throw new RuntimeException(e.getMessage());
+		} catch (ClassNotFoundException |
+            InstantiationException |
+            IllegalAccessException |
+            NoSuchMethodException |
+            java.lang.reflect.InvocationTargetException e) {
+            e.printStackTrace();
+           throw new RuntimeException(e.getMessage());
 		}
 
 	}
